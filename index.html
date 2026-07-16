@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gustavo Gusmão Rocha · Algorhythm</title>
+<meta name="description" content="Portfólio técnico de Gustavo Gusmão Rocha — Analista de Sistemas, DBA e desenvolvimento de software com Inteligência Artificial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0E1A;          /* azul-noite profundo */
+    --bg-elev:#111726;     /* superfície elevada */
+    --bg-card:#141B2D;
+    --line:#1E2740;
+    --ink:#E8ECF5;         /* texto principal */
+    --ink-dim:#9AA6C0;     /* texto secundário */
+    --ink-faint:#5C6685;   /* legendas */
+    --cyan:#3DE8D4;        /* acento rítmico 1 */
+    --amber:#F5B944;       /* acento rítmico 2 */
+    --cyan-soft:rgba(61,232,212,.12);
+    --display:'Space Grotesk',sans-serif;
+    --body:'Inter',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:var(--body);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+  /* ---- NAV ---- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,14,26,.82);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+  .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+  .logo b{color:var(--cyan)}
+  .nav-links{display:flex;gap:30px;font-size:14px;color:var(--ink-dim)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--cyan)}
+  @media(max-width:680px){.nav-links{display:none}}
+
+  /* ---- HERO ---- */
+  header{position:relative;padding:96px 0 72px;overflow:hidden}
+  .eyebrow{font-family:var(--mono);font-size:13px;color:var(--cyan);letter-spacing:.08em;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--cyan)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-.03em;margin-bottom:20px}
+  h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:clamp(17px,2.4vw,20px);color:var(--ink-dim);max-width:620px;margin-bottom:32px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{font-family:var(--display);font-weight:600;font-size:15px;padding:13px 24px;border-radius:10px;transition:transform .15s,box-shadow .2s;display:inline-flex;align-items:center;gap:9px}
+  .btn-p{background:var(--cyan);color:#04140F;box-shadow:0 6px 24px rgba(61,232,212,.28)}
+  .btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(61,232,212,.4)}
+  .btn-s{border:1px solid var(--line);color:var(--ink)}
+  .btn-s:hover{border-color:var(--cyan);color:var(--cyan)}
+
+  /* waveform signature */
+  .wave{position:absolute;right:-40px;top:50%;transform:translateY(-50%);opacity:.5;pointer-events:none}
+  @media(max-width:860px){.wave{display:none}}
+  .wave rect{fill:var(--cyan)}
+  .wave rect:nth-child(even){fill:var(--amber)}
+
+  /* ---- STATS STRIP ---- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-elev)}
+  .strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+  .stat{background:var(--bg-elev);padding:26px 24px}
+  .stat .n{font-family:var(--display);font-weight:700;font-size:30px;color:var(--cyan);letter-spacing:-.02em}
+  .stat .l{font-size:13px;color:var(--ink-dim);margin-top:4px}
+  @media(max-width:680px){.strip-in{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---- SECTIONS ---- */
+  section{padding:76px 0}
+  .sec-head{margin-bottom:44px}
+  .sec-tag{font-family:var(--mono);font-size:13px;color:var(--amber);letter-spacing:.06em;margin-bottom:12px}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;line-height:1.1}
+  .sec-sub{color:var(--ink-dim);margin-top:14px;max-width:640px}
+
+  /* diferencial block */
+  .diff{background:var(--bg-card);border:1px solid var(--line);border-radius:18px;padding:40px;position:relative;overflow:hidden}
+  .diff::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--cyan),var(--amber))}
+  .diff p{color:var(--ink-dim);font-size:17px;max-width:760px}
+  .diff p strong{color:var(--ink)}
+  .flow{display:flex;align-items:center;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .flow .node{background:var(--bg-elev);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px;font-weight:500;text-align:center;min-width:120px}
+  .flow .node.hl{border-color:var(--cyan);color:var(--cyan)}
+  .flow .node small{display:block;color:var(--ink-faint);font-size:11px;font-weight:400;margin-top:3px}
+  .flow .arw{color:var(--cyan);font-size:18px}
+  @media(max-width:680px){.flow{flex-direction:column;align-items:stretch}.flow .arw{transform:rotate(90deg);text-align:center}}
+
+  /* projects */
+  .projects{display:grid;gap:22px}
+  .proj{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:32px;transition:border-color .25s,transform .25s}
+  .proj:hover{border-color:var(--cyan);transform:translateY(-3px)}
+  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+  .proj h3{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:-.01em}
+  .proj .kind{font-family:var(--mono);font-size:11px;color:var(--ink-faint);border:1px solid var(--line);padding:5px 10px;border-radius:20px;white-space:nowrap}
+  .proj p{color:var(--ink-dim);font-size:15px;margin-bottom:18px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:var(--mono);font-size:12px;color:var(--cyan);background:var(--cyan-soft);padding:5px 11px;border-radius:6px}
+  .tag.amber{color:var(--amber);background:rgba(245,185,68,.1)}
+
+  /* experience timeline */
+  .tl{position:relative;padding-left:28px}
+  .tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding-bottom:30px}
+  .tl-item::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-role{font-family:var(--display);font-weight:600;font-size:18px}
+  .tl-org{color:var(--cyan);font-size:14px;margin:2px 0 3px}
+  .tl-when{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-bottom:8px}
+  .tl-desc{color:var(--ink-dim);font-size:15px}
+
+  /* skills grid */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .skill{background:var(--bg-card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .skill h4{font-family:var(--display);font-weight:600;font-size:15px;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .skill h4::before{content:"";width:6px;height:6px;background:var(--amber);border-radius:1px}
+  .skill p{font-size:14px;color:var(--ink-dim)}
+
+  /* contact */
+  .contact{background:var(--bg-elev);border:1px solid var(--line);border-radius:20px;padding:52px 40px;text-align:center}
+  .contact h2{margin-bottom:14px}
+  .contact p{color:var(--ink-dim);margin-bottom:28px}
+  .contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:var(--ink-faint);font-size:13px}
+  footer .mono{font-family:var(--mono)}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="logo"><span class="dot"></span>Algo<b>rhythm</b></div>
+    <div class="nav-links">
+      <a href="#diferencial">Diferencial</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">PORTFÓLIO TÉCNICO</div>
+    <h1>Gustavo Gusmão Rocha<br><span class="grad">Sistemas, dados e IA</span></h1>
+    <p class="lede">Mestre em Engenharia de Computação e mais de 14 anos em Tecnologia da Informação — unindo administração de bancos de dados, arquitetura de sistemas e desenvolvimento de software com Inteligência Artificial de forma auditável.</p>
+    <div class="hero-cta">
+      <a class="btn btn-p" href="#projetos">Ver projetos →</a>
+      <a class="btn btn-s" href="#contato">Contato</a>
+    </div>
+  </div>
+  <!-- waveform signature: algoritmo + ritmo -->
+  <svg class="wave" width="380" height="300" viewBox="0 0 380 300" aria-hidden="true">
+    <g>
+      <rect x="0"   y="130" width="7" height="40"  rx="3"/>
+      <rect x="16"  y="90"  width="7" height="120" rx="3"/>
+      <rect x="32"  y="50"  width="7" height="200" rx="3"/>
+      <rect x="48"  y="110" width="7" height="80"  rx="3"/>
+      <rect x="64"  y="70"  width="7" height="160" rx="3"/>
+      <rect x="80"  y="30"  width="7" height="240" rx="3"/>
+      <rect x="96"  y="120" width="7" height="60"  rx="3"/>
+      <rect x="112" y="80"  width="7" height="140" rx="3"/>
+      <rect x="128" y="55"  width="7" height="190" rx="3"/>
+      <rect x="144" y="100" width="7" height="100" rx="3"/>
+      <rect x="160" y="40"  width="7" height="220" rx="3"/>
+      <rect x="176" y="115" width="7" height="70"  rx="3"/>
+      <rect x="192" y="75"  width="7" height="150" rx="3"/>
+      <rect x="208" y="95"  width="7" height="110" rx="3"/>
+      <rect x="224" y="60"  width="7" height="180" rx="3"/>
+      <rect x="240" y="125" width="7" height="50"  rx="3"/>
+      <rect x="256" y="85"  width="7" height="130" rx="3"/>
+      <rect x="272" y="105" width="7" height="90"  rx="3"/>
+    </g>
+  </svg>
+</header>
+
+<div class="strip">
+  <div class="wrap"><div class="strip-in">
+    <div class="stat"><div class="n">14+</div><div class="l">anos em TI</div></div>
+    <div class="stat"><div class="n">MSc</div><div class="l">Eng. de Computação (UEMA)</div></div>
+    <div class="stat"><div class="n">Oracle</div><div class="l">DBA · PostgreSQL · SQL Server</div></div>
+    <div class="stat"><div class="n">IA</div><div class="l">arquitetura auditável</div></div>
+  </div></div>
+</div>
+
+<section id="diferencial">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">01 · DIFERENCIAL</div>
+      <h2>Desenvolvimento de software com IA</h2>
+    </div>
+    <div class="diff">
+      <p>Meu principal diferencial é a <strong>capacidade de projetar e entregar softwares assistidos por Inteligência Artificial de forma auditável</strong>. A arquitetura é definida por mim e traduzida em documentos de governança — planos de implementação, protocolos de handoff e regras de qualidade — que orientam agentes de IA na execução autônoma, garantindo que a IA <strong>siga rigorosamente a arquitetura projetada</strong> e que cada entrega seja rastreável e revisável pelo desenvolvedor.</p>
+      <div class="flow">
+        <div class="node">Arquiteto<small>decisões técnicas</small></div>
+        <span class="arw">→</span>
+        <div class="node">Governança<small>plano · handoff · regras</small></div>
+        <span class="arw">→</span>
+        <div class="node">Agente de IA<small>execução autônoma</small></div>
+        <span class="arw">→</span>
+        <div class="node hl">Entrega<small>auditável</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">02 · PROJETOS AUTORAIS</div>
+      <h2>Projetos independentes</h2>
+      <p class="sec-sub">Projetos pessoais de estudo e desenvolvimento, criados de forma independente sob a marca Algorhythm para demonstração de capacidade técnica em arquitetura e IA. O código-fonte é privado por conter dados e credenciais.</p>
+    </div>
+    <div class="projects">
+
+      <div class="proj">
+        <div class="proj-top">
+          <h3>FOPAG-IA</h3>
+          <span class="kind">SaaS · plataforma</span>
+        </div>
+        <p>Plataforma multi-tenant de folha de pagamento pública. Resolve folhas governamentais complexas (múltiplos órgãos, rubricas, legislação própria) com um motor de cálculo configurável, desenvolvido sob fluxo de arquitetura auditável assistida por IA.</p>
+        <div class="tags">
+          <span class="tag">Python 3.12</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span>
+          <span class="tag amber">Multi-tenant CLIENTE→ÓRGÃO</span><span class="tag amber">Row Level Security</span>
+          <span class="tag">React</span><span class="tag">Docker</span>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <h3>Assistente com cascata multi-LLM</h3>
+          <span class="kind">Produto · IA conversacional</span>
+        </div>
+        <p>Produto conversacional com fallback entre múltiplos provedores de LLM para resiliência e economia, análise por visão computacional, integração de pagamentos, autenticação moderna (WebAuthn/OAuth) e dashboard. Auditoria de segurança aplicada.</p>
+        <div class="tags">
+          <span class="tag">Cascata multi-LLM</span><span class="tag">Visão computacional</span>
+          <span class="tag amber">Next.js</span><span class="tag amber">WebAuthn/OAuth</span><span class="tag">Segurança</span>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <h3>CRM multi-tenant com agentes</h3>
+          <span class="kind">SaaS · orquestração IA</span>
+        </div>
+        <p>CRM multi-tenant com camada de API REST completa e orquestração de agentes de IA via LangGraph, validação de LLM e deploy em nuvem. Governança de código documentada (protocolos de handoff e plano de API).</p>
+        <div class="tags">
+          <span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Supabase</span>
+          <span class="tag amber">LangGraph</span><span class="tag">REST API</span>
+        </div>
+      </div>
+
+      <div class="proj">
+        <div class="proj-top">
+          <h3>Auditoria forense de autoria de código</h3>
+          <span class="kind">Análise técnica</span>
+        </div>
+        <p>Auditoria forense de autoria de código estabelecendo evidência técnica de derivação entre versões — análise de sobreposição de linhas, convenções de nomenclatura e justificativas de risco. Demonstra rigor investigativo em engenharia de software.</p>
+        <div class="tags">
+          <span class="tag">Análise estática</span><span class="tag amber">Forense de código</span><span class="tag">TOTVS RM</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experiencia" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">03 · TRAJETÓRIA</div>
+      <h2>Experiência profissional</h2>
+      <p class="sec-sub">Mais de 14 anos em TI, com sólida atuação no setor público.</p>
+    </div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-role">Analista de ERP Pleno / Analista de Sistemas PL/SQL</div>
+        <div class="tl-org">Techne Engenharia e Sistemas</div>
+        <div class="tl-when">2023 — atual</div>
+        <div class="tl-desc">Implantação e sustentação de sistemas ERP de gestão pública, administração de bancos Oracle em produção, tuning de performance e migração de dados.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-role">Coordenador de Desenvolvimento e Sistemas</div>
+        <div class="tl-org">SEMAD · Secretaria Municipal de Administração de São Luís/MA</div>
+        <div class="tl-when">2022 — 2023</div>
+        <div class="tl-desc">Coordenação de equipe de desenvolvimento no setor público municipal: análise de requisitos, gestão de projetos, ETL, monitoramento Zabbix e administração de banco de dados.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-role">Analista de Sistemas</div>
+        <div class="tl-org">SEMED · Secretaria Municipal de Educação de São Luís/MA</div>
+        <div class="tl-when">2020 — 2022</div>
+        <div class="tl-desc">Implantação de sistemas informatizados: dimensionamento de requisitos e arquitetura, desenvolvimento de aplicações e coordenação de projetos.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-role">Coordenador de Tecnologia</div>
+        <div class="tl-org">CRM-MA · Conselho Regional de Medicina do Maranhão</div>
+        <div class="tl-when">2010 — 2018</div>
+        <div class="tl-desc">Coordenação de TI institucional: administração de rede e banco de dados, suporte a usuários, projetos e desenvolvimento.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competencias" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">04 · STACK</div>
+      <h2>Competências técnicas</h2>
+    </div>
+    <div class="skills">
+      <div class="skill"><h4>Bancos de dados</h4><p>Oracle (19c/11g), PostgreSQL (RLS, particionamento, asyncpg), SQL Server. Administração, tuning e migração de dados.</p></div>
+      <div class="skill"><h4>Linguagens</h4><p>Python, Java, JavaScript/TypeScript, SQL/PL-SQL, PHP.</p></div>
+      <div class="skill"><h4>Back-end & APIs</h4><p>FastAPI, REST, SOAP, integração de LLMs, arquitetura multi-tenant.</p></div>
+      <div class="skill"><h4>Front-end</h4><p>React, TypeScript, Tailwind, Vite, Next.js.</p></div>
+      <div class="skill"><h4>IA & dados</h4><p>Engenharia de prompt, agentes autônomos, MCP, RAG e vetorização, TensorFlow, PyTorch, APIs Gemini.</p></div>
+      <div class="skill"><h4>Infra & DevOps</h4><p>Docker, Git, Linux (AIX/RHEL/CentOS), OCI, GCP, Zabbix, ETL.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Vamos conversar</h2>
+      <p>Aberto a oportunidades em arquitetura de sistemas, dados e desenvolvimento com IA.</p>
+      <div class="contact-links">
+        <a class="btn btn-p" href="mailto:gustavogusrocha@gmail.com">gustavogusrocha@gmail.com</a>
+        <a class="btn btn-s" href="https://github.com/gustavogusrocha" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-s" href="https://www.linkedin.com/in/gustavogrocha/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">Algorhythm</span> — algoritmos + ritmo · Gustavo Gusmão Rocha · São Luís/MA
+  </div>
+</footer>
+
+</body>
+</html>

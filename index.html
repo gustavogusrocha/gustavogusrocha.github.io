@@ -10,144 +10,146 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0A0E1A;          /* azul-noite profundo */
-    --bg-elev:#111726;     /* superfície elevada */
-    --bg-card:#141B2D;
-    --line:#1E2740;
-    --ink:#E8ECF5;         /* texto principal */
-    --ink-dim:#9AA6C0;     /* texto secundário */
-    --ink-faint:#5C6685;   /* legendas */
-    --cyan:#3DE8D4;        /* acento rítmico 1 */
-    --amber:#F5B944;       /* acento rítmico 2 */
-    --cyan-soft:rgba(61,232,212,.12);
-    --display:'Space Grotesk',sans-serif;
-    --body:'Inter',sans-serif;
-    --mono:'JetBrains Mono',monospace;
+    --bg:#0A0E1A;--bg-elev:#111726;--bg-card:#141B2D;--line:#1E2740;--line-lit:#2A3654;
+    --ink:#E8ECF5;--ink-dim:#9AA6C0;--ink-faint:#5C6685;
+    --cyan:#3DE8D4;--amber:#F5B944;--cyan-soft:rgba(61,232,212,.12);
+    --display:'Space Grotesk',sans-serif;--body:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);color:var(--ink);
-    font-family:var(--body);line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
-
-  /* ---- NAV ---- */
-  nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(10,14,26,.82);backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  body::before{content:"";position:fixed;top:-20%;right:-10%;width:60vw;height:60vw;background:radial-gradient(circle,rgba(61,232,212,.06),transparent 60%);pointer-events:none;z-index:0}
+  body::after{content:"";position:fixed;bottom:-20%;left:-10%;width:50vw;height:50vw;background:radial-gradient(circle,rgba(245,185,68,.05),transparent 60%);pointer-events:none;z-index:0}
+  .wrap,nav{position:relative;z-index:1}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+  nav{position:sticky;top:0;z-index:50;background:rgba(10,14,26,.72);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+  nav.scrolled{border-bottom-color:var(--line);background:rgba(10,14,26,.9)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
   .logo{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
-  .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+  .logo .eq{display:flex;align-items:flex-end;gap:2px;height:16px}
+  .logo .eq span{width:3px;background:var(--cyan);border-radius:2px;animation:eq 1.1s ease-in-out infinite}
+  .logo .eq span:nth-child(1){height:6px}
+  .logo .eq span:nth-child(2){height:14px;animation-delay:.15s;background:var(--amber)}
+  .logo .eq span:nth-child(3){height:9px;animation-delay:.3s}
+  @keyframes eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
   .logo b{color:var(--cyan)}
-  .nav-links{display:flex;gap:30px;font-size:14px;color:var(--ink-dim)}
-  .nav-links a{transition:color .2s}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--ink-dim)}
+  .nav-links a{position:relative;transition:color .2s;padding:4px 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:var(--cyan);transition:width .25s}
   .nav-links a:hover{color:var(--cyan)}
-  @media(max-width:680px){.nav-links{display:none}}
-
-  /* ---- HERO ---- */
-  header{position:relative;padding:96px 0 72px;overflow:hidden}
+  .nav-links a:hover::after{width:100%}
+  @media(max-width:760px){.nav-links{display:none}}
+  header{position:relative;padding:110px 0 80px;overflow:hidden}
   .eyebrow{font-family:var(--mono);font-size:13px;color:var(--cyan);letter-spacing:.08em;margin-bottom:22px;display:flex;align-items:center;gap:10px}
   .eyebrow::before{content:"";width:28px;height:1px;background:var(--cyan)}
-  h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-.03em;margin-bottom:20px}
-  h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lede{font-size:clamp(17px,2.4vw,20px);color:var(--ink-dim);max-width:620px;margin-bottom:32px}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,6.5vw,72px);line-height:1.02;letter-spacing:-.03em;margin-bottom:22px}
+  h1 .grad{background:linear-gradient(100deg,var(--cyan),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  .lede{font-size:clamp(17px,2.4vw,20px);color:var(--ink-dim);max-width:600px;margin-bottom:34px}
   .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-  .btn{font-family:var(--display);font-weight:600;font-size:15px;padding:13px 24px;border-radius:10px;transition:transform .15s,box-shadow .2s;display:inline-flex;align-items:center;gap:9px}
-  .btn-p{background:var(--cyan);color:#04140F;box-shadow:0 6px 24px rgba(61,232,212,.28)}
-  .btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(61,232,212,.4)}
-  .btn-s{border:1px solid var(--line);color:var(--ink)}
-  .btn-s:hover{border-color:var(--cyan);color:var(--cyan)}
-
-  /* waveform signature */
-  .wave{position:absolute;right:-40px;top:50%;transform:translateY(-50%);opacity:.5;pointer-events:none}
-  @media(max-width:860px){.wave{display:none}}
-  .wave rect{fill:var(--cyan)}
+  .btn{font-family:var(--display);font-weight:600;font-size:15px;padding:14px 26px;border-radius:11px;transition:transform .15s,box-shadow .25s,background .2s,color .2s,border-color .2s;display:inline-flex;align-items:center;gap:9px;cursor:pointer}
+  .btn-p{background:var(--cyan);color:#04140F;box-shadow:0 6px 24px rgba(61,232,212,.25)}
+  .btn-p:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(61,232,212,.42)}
+  .btn-s{border:1px solid var(--line-lit);color:var(--ink)}
+  .btn-s:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+  .wave{position:absolute;right:-30px;top:52%;transform:translateY(-50%);pointer-events:none}
+  @media(max-width:900px){.wave{opacity:.28;right:-120px}}
+  @media(max-width:620px){.wave{display:none}}
+  .wave rect{fill:var(--cyan);transform-box:fill-box;transform-origin:center}
   .wave rect:nth-child(even){fill:var(--amber)}
-
-  /* ---- STATS STRIP ---- */
-  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-elev)}
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(var(--bg-elev),var(--bg))}
   .strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
-  .stat{background:var(--bg-elev);padding:26px 24px}
-  .stat .n{font-family:var(--display);font-weight:700;font-size:30px;color:var(--cyan);letter-spacing:-.02em}
-  .stat .l{font-size:13px;color:var(--ink-dim);margin-top:4px}
+  .stat{background:var(--bg-elev);padding:30px 24px;transition:background .3s}
+  .stat:hover{background:var(--bg-card)}
+  .stat .n{font-family:var(--display);font-weight:700;font-size:34px;color:var(--cyan);letter-spacing:-.02em;line-height:1}
+  .stat .l{font-size:13px;color:var(--ink-dim);margin-top:8px}
   @media(max-width:680px){.strip-in{grid-template-columns:repeat(2,1fr)}}
-
-  /* ---- SECTIONS ---- */
-  section{padding:76px 0}
-  .sec-head{margin-bottom:44px}
-  .sec-tag{font-family:var(--mono);font-size:13px;color:var(--amber);letter-spacing:.06em;margin-bottom:12px}
-  h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;line-height:1.1}
-  .sec-sub{color:var(--ink-dim);margin-top:14px;max-width:640px}
-
-  /* diferencial block */
-  .diff{background:var(--bg-card);border:1px solid var(--line);border-radius:18px;padding:40px;position:relative;overflow:hidden}
+  section{padding:88px 0}
+  .sec-head{margin-bottom:48px}
+  .sec-tag{font-family:var(--mono);font-size:13px;color:var(--amber);letter-spacing:.06em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .sec-tag::before{content:"";width:20px;height:1px;background:var(--amber)}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;line-height:1.1}
+  .sec-sub{color:var(--ink-dim);margin-top:16px;max-width:640px}
+  .diff{background:var(--bg-card);border:1px solid var(--line);border-radius:20px;padding:44px;position:relative;overflow:hidden}
   .diff::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--cyan),var(--amber))}
-  .diff p{color:var(--ink-dim);font-size:17px;max-width:760px}
+  .diff p{color:var(--ink-dim);font-size:17px;max-width:780px}
   .diff p strong{color:var(--ink)}
-  .flow{display:flex;align-items:center;gap:14px;margin-top:34px;flex-wrap:wrap}
-  .flow .node{background:var(--bg-elev);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:14px;font-weight:500;text-align:center;min-width:120px}
+  .flow{display:flex;align-items:center;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .flow .node{background:var(--bg-elev);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-size:14px;font-weight:500;text-align:center;min-width:124px;transition:border-color .25s,transform .25s}
+  .flow .node:hover{border-color:var(--cyan);transform:translateY(-3px)}
   .flow .node.hl{border-color:var(--cyan);color:var(--cyan)}
-  .flow .node small{display:block;color:var(--ink-faint);font-size:11px;font-weight:400;margin-top:3px}
+  .flow .node small{display:block;color:var(--ink-faint);font-size:11px;font-weight:400;margin-top:4px}
   .flow .arw{color:var(--cyan);font-size:18px}
   @media(max-width:680px){.flow{flex-direction:column;align-items:stretch}.flow .arw{transform:rotate(90deg);text-align:center}}
-
-  /* projects */
-  .projects{display:grid;gap:22px}
-  .proj{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:32px;transition:border-color .25s,transform .25s}
-  .proj:hover{border-color:var(--cyan);transform:translateY(-3px)}
+  .projects{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:760px){.projects{grid-template-columns:1fr}}
+  .proj{background:var(--bg-card);border:1px solid var(--line);border-radius:18px;padding:32px;transition:border-color .3s,transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+  .proj::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(61,232,212,.06),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none}
+  .proj:hover{border-color:var(--line-lit);transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+  .proj:hover::after{opacity:1}
   .proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
-  .proj h3{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:-.01em}
-  .proj .kind{font-family:var(--mono);font-size:11px;color:var(--ink-faint);border:1px solid var(--line);padding:5px 10px;border-radius:20px;white-space:nowrap}
-  .proj p{color:var(--ink-dim);font-size:15px;margin-bottom:18px}
+  .proj h3{font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.01em}
+  .proj .kind{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);border:1px solid var(--line);padding:5px 10px;border-radius:20px;white-space:nowrap}
+  .proj p{color:var(--ink-dim);font-size:14.5px;margin-bottom:18px}
   .tags{display:flex;flex-wrap:wrap;gap:8px}
-  .tag{font-family:var(--mono);font-size:12px;color:var(--cyan);background:var(--cyan-soft);padding:5px 11px;border-radius:6px}
+  .tag{font-family:var(--mono);font-size:11.5px;color:var(--cyan);background:var(--cyan-soft);padding:5px 11px;border-radius:6px}
   .tag.amber{color:var(--amber);background:rgba(245,185,68,.1)}
-
-  /* experience timeline */
-  .tl{position:relative;padding-left:28px}
-  .tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
-  .tl-item{position:relative;padding-bottom:30px}
-  .tl-item::before{content:"";position:absolute;left:-27px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+  .tl{position:relative;padding-left:30px}
+  .tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--cyan),var(--line) 60%)}
+  .tl-item{position:relative;padding-bottom:34px}
+  .tl-item::before{content:"";position:absolute;left:-29px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);transition:box-shadow .3s}
+  .tl-item:hover::before{box-shadow:0 0 0 5px var(--cyan-soft)}
   .tl-item:last-child{padding-bottom:0}
   .tl-role{font-family:var(--display);font-weight:600;font-size:18px}
-  .tl-org{color:var(--cyan);font-size:14px;margin:2px 0 3px}
-  .tl-when{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-bottom:8px}
-  .tl-desc{color:var(--ink-dim);font-size:15px}
-
-  /* skills grid */
-  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-  .skill{background:var(--bg-card);border:1px solid var(--line);border-radius:14px;padding:24px}
-  .skill h4{font-family:var(--display);font-weight:600;font-size:15px;color:var(--cyan);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .tl-org{color:var(--cyan);font-size:14px;margin:3px 0 4px}
+  .tl-when{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-bottom:9px}
+  .tl-desc{color:var(--ink-dim);font-size:14.5px}
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  @media(max-width:760px){.edu-grid{grid-template-columns:1fr}}
+  .edu-col h3{font-family:var(--display);font-weight:600;font-size:16px;color:var(--amber);margin-bottom:22px;display:flex;align-items:center;gap:9px}
+  .edu-col h3::before{content:"";width:7px;height:7px;background:var(--amber);border-radius:2px}
+  .edu-item{border-left:2px solid var(--line);padding:0 0 22px 18px;position:relative;transition:border-color .25s}
+  .edu-item:hover{border-left-color:var(--cyan)}
+  .edu-item:last-child{padding-bottom:0}
+  .edu-item .t{font-weight:600;font-size:15px;color:var(--ink)}
+  .edu-item .m{color:var(--cyan);font-size:13px;margin:3px 0}
+  .edu-item .y{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint)}
+  .pub{background:var(--bg-card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:14px;transition:border-color .25s,transform .25s}
+  .pub:hover{border-color:var(--line-lit);transform:translateY(-2px)}
+  .pub .venue{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:.04em;margin-bottom:8px}
+  .pub .title{font-size:14.5px;color:var(--ink);line-height:1.45}
+  .pub .authors{font-size:12.5px;color:var(--ink-faint);margin-top:7px}
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .skill{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:26px;transition:border-color .3s,transform .3s}
+  .skill:hover{border-color:var(--line-lit);transform:translateY(-3px)}
+  .skill h4{font-family:var(--display);font-weight:600;font-size:15px;color:var(--cyan);margin-bottom:14px;display:flex;align-items:center;gap:8px}
   .skill h4::before{content:"";width:6px;height:6px;background:var(--amber);border-radius:1px}
   .skill p{font-size:14px;color:var(--ink-dim)}
-
-  /* contact */
-  .contact{background:var(--bg-elev);border:1px solid var(--line);border-radius:20px;padding:52px 40px;text-align:center}
-  .contact h2{margin-bottom:14px}
-  .contact p{color:var(--ink-dim);margin-bottom:28px}
-  .contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-
-  footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:var(--ink-faint);font-size:13px}
-  footer .mono{font-family:var(--mono)}
-
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+  .contact{background:linear-gradient(135deg,var(--bg-elev),var(--bg-card));border:1px solid var(--line);border-radius:24px;padding:60px 40px;text-align:center;position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:120%;height:200%;background:radial-gradient(ellipse,rgba(61,232,212,.08),transparent 55%);pointer-events:none}
+  .contact h2{margin-bottom:14px;position:relative}
+  .contact p{color:var(--ink-dim);margin-bottom:30px;position:relative}
+  .contact-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
+  footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--ink-faint);font-size:13px}
+  footer .mono{font-family:var(--mono);color:var(--ink-dim)}
+  footer .eq-inline{color:var(--cyan)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<nav>
+<nav id="nav">
   <div class="wrap nav-in">
-    <div class="logo"><span class="dot"></span>Algo<b>rhythm</b></div>
+    <div class="logo"><span class="eq"><span></span><span></span><span></span></span>Algo<b>rhythm</b></div>
     <div class="nav-links">
       <a href="#diferencial">Diferencial</a>
       <a href="#projetos">Projetos</a>
       <a href="#experiencia">Experiência</a>
+      <a href="#formacao">Formação</a>
       <a href="#contato">Contato</a>
     </div>
   </div>
@@ -155,42 +157,20 @@
 
 <header>
   <div class="wrap">
-    <div class="eyebrow">PORTFÓLIO TÉCNICO</div>
-    <h1>Gustavo Gusmão Rocha<br><span class="grad">Sistemas, dados e IA</span></h1>
-    <p class="lede">Mestre em Engenharia de Computação e mais de 14 anos em Tecnologia da Informação — unindo administração de bancos de dados, arquitetura de sistemas e desenvolvimento de software com Inteligência Artificial de forma auditável.</p>
-    <div class="hero-cta">
+    <div class="eyebrow reveal">PORTFÓLIO TÉCNICO</div>
+    <h1 class="reveal d1">Gustavo Gusmão Rocha<br><span class="grad">Sistemas, dados e IA</span></h1>
+    <p class="lede reveal d2">Mestre em Engenharia de Computação e mais de 14 anos em Tecnologia da Informação — unindo administração de bancos de dados, arquitetura de sistemas e desenvolvimento de software com Inteligência Artificial de forma auditável.</p>
+    <div class="hero-cta reveal d3">
       <a class="btn btn-p" href="#projetos">Ver projetos →</a>
-      <a class="btn btn-s" href="#contato">Contato</a>
+      <a class="btn btn-s" href="#contato">Entrar em contato</a>
     </div>
   </div>
-  <!-- waveform signature: algoritmo + ritmo -->
-  <svg class="wave" width="380" height="300" viewBox="0 0 380 300" aria-hidden="true">
-    <g>
-      <rect x="0"   y="130" width="7" height="40"  rx="3"/>
-      <rect x="16"  y="90"  width="7" height="120" rx="3"/>
-      <rect x="32"  y="50"  width="7" height="200" rx="3"/>
-      <rect x="48"  y="110" width="7" height="80"  rx="3"/>
-      <rect x="64"  y="70"  width="7" height="160" rx="3"/>
-      <rect x="80"  y="30"  width="7" height="240" rx="3"/>
-      <rect x="96"  y="120" width="7" height="60"  rx="3"/>
-      <rect x="112" y="80"  width="7" height="140" rx="3"/>
-      <rect x="128" y="55"  width="7" height="190" rx="3"/>
-      <rect x="144" y="100" width="7" height="100" rx="3"/>
-      <rect x="160" y="40"  width="7" height="220" rx="3"/>
-      <rect x="176" y="115" width="7" height="70"  rx="3"/>
-      <rect x="192" y="75"  width="7" height="150" rx="3"/>
-      <rect x="208" y="95"  width="7" height="110" rx="3"/>
-      <rect x="224" y="60"  width="7" height="180" rx="3"/>
-      <rect x="240" y="125" width="7" height="50"  rx="3"/>
-      <rect x="256" y="85"  width="7" height="130" rx="3"/>
-      <rect x="272" y="105" width="7" height="90"  rx="3"/>
-    </g>
-  </svg>
+  <svg class="wave" width="400" height="320" viewBox="0 0 400 320" aria-hidden="true" id="wave"></svg>
 </header>
 
 <div class="strip">
   <div class="wrap"><div class="strip-in">
-    <div class="stat"><div class="n">14+</div><div class="l">anos em TI</div></div>
+    <div class="stat"><div class="n" data-count="14" data-suffix="+">0</div><div class="l">anos em TI</div></div>
     <div class="stat"><div class="n">MSc</div><div class="l">Eng. de Computação (UEMA)</div></div>
     <div class="stat"><div class="n">Oracle</div><div class="l">DBA · PostgreSQL · SQL Server</div></div>
     <div class="stat"><div class="n">IA</div><div class="l">arquitetura auditável</div></div>
@@ -199,11 +179,11 @@
 
 <section id="diferencial">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div class="sec-tag">01 · DIFERENCIAL</div>
       <h2>Desenvolvimento de software com IA</h2>
     </div>
-    <div class="diff">
+    <div class="diff reveal d1">
       <p>Meu principal diferencial é a <strong>capacidade de projetar e entregar softwares assistidos por Inteligência Artificial de forma auditável</strong>. A arquitetura é definida por mim e traduzida em documentos de governança — planos de implementação, protocolos de handoff e regras de qualidade — que orientam agentes de IA na execução autônoma, garantindo que a IA <strong>siga rigorosamente a arquitetura projetada</strong> e que cada entrega seja rastreável e revisável pelo desenvolvedor.</p>
       <div class="flow">
         <div class="node">Arquiteto<small>decisões técnicas</small></div>
@@ -220,96 +200,91 @@
 
 <section id="projetos" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div class="sec-tag">02 · PROJETOS AUTORAIS</div>
       <h2>Projetos independentes</h2>
       <p class="sec-sub">Projetos pessoais de estudo e desenvolvimento, criados de forma independente sob a marca Algorhythm para demonstração de capacidade técnica em arquitetura e IA. O código-fonte é privado por conter dados e credenciais.</p>
     </div>
     <div class="projects">
-
-      <div class="proj">
-        <div class="proj-top">
-          <h3>FOPAG-IA</h3>
-          <span class="kind">SaaS · plataforma</span>
-        </div>
+      <div class="proj reveal d1" data-tilt>
+        <div class="proj-top"><h3>FOPAG-IA</h3><span class="kind">SaaS · plataforma</span></div>
         <p>Plataforma multi-tenant de folha de pagamento pública. Resolve folhas governamentais complexas (múltiplos órgãos, rubricas, legislação própria) com um motor de cálculo configurável, desenvolvido sob fluxo de arquitetura auditável assistida por IA.</p>
-        <div class="tags">
-          <span class="tag">Python 3.12</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span>
-          <span class="tag amber">Multi-tenant CLIENTE→ÓRGÃO</span><span class="tag amber">Row Level Security</span>
-          <span class="tag">React</span><span class="tag">Docker</span>
-        </div>
+        <div class="tags"><span class="tag">Python 3.12</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag amber">Multi-tenant</span><span class="tag amber">Row Level Security</span><span class="tag">React</span><span class="tag">Docker</span></div>
       </div>
-
-      <div class="proj">
-        <div class="proj-top">
-          <h3>Assistente com cascata multi-LLM</h3>
-          <span class="kind">Produto · IA conversacional</span>
-        </div>
+      <div class="proj reveal d2" data-tilt>
+        <div class="proj-top"><h3>Assistente multi-LLM</h3><span class="kind">Produto · IA conversacional</span></div>
         <p>Produto conversacional com fallback entre múltiplos provedores de LLM para resiliência e economia, análise por visão computacional, integração de pagamentos, autenticação moderna (WebAuthn/OAuth) e dashboard. Auditoria de segurança aplicada.</p>
-        <div class="tags">
-          <span class="tag">Cascata multi-LLM</span><span class="tag">Visão computacional</span>
-          <span class="tag amber">Next.js</span><span class="tag amber">WebAuthn/OAuth</span><span class="tag">Segurança</span>
-        </div>
+        <div class="tags"><span class="tag">Cascata multi-LLM</span><span class="tag">Visão computacional</span><span class="tag amber">Next.js</span><span class="tag amber">WebAuthn/OAuth</span><span class="tag">Segurança</span></div>
       </div>
-
-      <div class="proj">
-        <div class="proj-top">
-          <h3>CRM multi-tenant com agentes</h3>
-          <span class="kind">SaaS · orquestração IA</span>
-        </div>
+      <div class="proj reveal d1" data-tilt>
+        <div class="proj-top"><h3>CRM multi-tenant com agentes</h3><span class="kind">SaaS · orquestração IA</span></div>
         <p>CRM multi-tenant com camada de API REST completa e orquestração de agentes de IA via LangGraph, validação de LLM e deploy em nuvem. Governança de código documentada (protocolos de handoff e plano de API).</p>
-        <div class="tags">
-          <span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Supabase</span>
-          <span class="tag amber">LangGraph</span><span class="tag">REST API</span>
-        </div>
+        <div class="tags"><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Supabase</span><span class="tag amber">LangGraph</span><span class="tag">REST API</span></div>
       </div>
-
-      <div class="proj">
-        <div class="proj-top">
-          <h3>Auditoria forense de autoria de código</h3>
-          <span class="kind">Análise técnica</span>
-        </div>
+      <div class="proj reveal d2" data-tilt>
+        <div class="proj-top"><h3>Auditoria forense de código</h3><span class="kind">Análise técnica</span></div>
         <p>Auditoria forense de autoria de código estabelecendo evidência técnica de derivação entre versões — análise de sobreposição de linhas, convenções de nomenclatura e justificativas de risco. Demonstra rigor investigativo em engenharia de software.</p>
-        <div class="tags">
-          <span class="tag">Análise estática</span><span class="tag amber">Forense de código</span><span class="tag">TOTVS RM</span>
-        </div>
+        <div class="tags"><span class="tag">Análise estática</span><span class="tag amber">Forense de código</span><span class="tag">TOTVS RM</span></div>
       </div>
-
     </div>
   </div>
 </section>
 
 <section id="experiencia" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <div class="sec-tag">03 · TRAJETÓRIA</div>
       <h2>Experiência profissional</h2>
-      <p class="sec-sub">Mais de 14 anos em TI, com sólida atuação no setor público.</p>
+      <p class="sec-sub">Mais de 14 anos em TI, com sólida atuação no setor público e em ambientes de missão crítica.</p>
     </div>
     <div class="tl">
-      <div class="tl-item">
-        <div class="tl-role">Analista de ERP Pleno / Analista de Sistemas PL/SQL</div>
+      <div class="tl-item reveal">
+        <div class="tl-role">Analista de Sistemas Pleno · PL/SQL & Infraestrutura</div>
         <div class="tl-org">Techne Engenharia e Sistemas</div>
         <div class="tl-when">2023 — atual</div>
-        <div class="tl-desc">Implantação e sustentação de sistemas ERP de gestão pública, administração de bancos Oracle em produção, tuning de performance e migração de dados.</div>
+        <div class="tl-desc">Administração de bancos Oracle e SQL Server em produção (folha de pagamento, e-Social); troubleshooting de incidentes críticos com root cause analysis (esgotamento de UNDO, padrão N+1) via AWR/ASH/tkprof; monitoramento Zabbix 7.0 multiplataforma (AIX, RHEL, Ubuntu); servidores de aplicação (Tomcat, WebLogic) e diagnóstico em AWS.</div>
       </div>
-      <div class="tl-item">
+      <div class="tl-item reveal">
         <div class="tl-role">Coordenador de Desenvolvimento e Sistemas</div>
         <div class="tl-org">SEMAD · Secretaria Municipal de Administração de São Luís/MA</div>
         <div class="tl-when">2022 — 2023</div>
-        <div class="tl-desc">Coordenação de equipe de desenvolvimento no setor público municipal: análise de requisitos, gestão de projetos, ETL, monitoramento Zabbix e administração de banco de dados.</div>
+        <div class="tl-desc">Liderança de equipe de desenvolvimento no setor público municipal: análise de requisitos, gestão de projetos, ETL, monitoramento Zabbix e administração de banco de dados Oracle.</div>
       </div>
-      <div class="tl-item">
+      <div class="tl-item reveal">
         <div class="tl-role">Analista de Sistemas</div>
         <div class="tl-org">SEMED · Secretaria Municipal de Educação de São Luís/MA</div>
         <div class="tl-when">2020 — 2022</div>
         <div class="tl-desc">Implantação de sistemas informatizados: dimensionamento de requisitos e arquitetura, desenvolvimento de aplicações e coordenação de projetos.</div>
       </div>
-      <div class="tl-item">
+      <div class="tl-item reveal">
         <div class="tl-role">Coordenador de Tecnologia</div>
         <div class="tl-org">CRM-MA · Conselho Regional de Medicina do Maranhão</div>
         <div class="tl-when">2010 — 2018</div>
-        <div class="tl-desc">Coordenação de TI institucional: administração de rede e banco de dados, suporte a usuários, projetos e desenvolvimento.</div>
+        <div class="tl-desc">Coordenação de TI institucional ao longo de 8 anos: administração de rede e banco de dados, suporte a usuários, projetos e desenvolvimento de sistemas internos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formacao" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">04 · ACADÊMICO</div>
+      <h2>Formação e publicações</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-col reveal d1">
+        <h3>Formação acadêmica</h3>
+        <div class="edu-item"><div class="t">Mestrado em Engenharia de Computação e Sistemas (PECS)</div><div class="m">Universidade Estadual do Maranhão — UEMA</div><div class="y">2023 — 2025</div></div>
+        <div class="edu-item"><div class="t">Pós-graduação em Administração de Banco de Dados</div><div class="m">Especialização Lato Sensu · 600h</div><div class="y">2021</div></div>
+        <div class="edu-item"><div class="t">Capacitação em Inteligência Artificial</div><div class="m">IFMA · Campus São Luís / Monte Castelo</div><div class="y">2023</div></div>
+        <div class="edu-item"><div class="t">Bacharelado em Sistemas de Informação</div><div class="m">UNDB · Unidade de Ensino Superior Dom Bosco</div><div class="y">2015 — 2019</div></div>
+      </div>
+      <div class="edu-col reveal d2">
+        <h3>Publicações</h3>
+        <div class="pub"><div class="venue">SPRINGER NATURE · LNNS v.1109 · 2025</div><div class="title">Performance Evaluation of Metaheuristics Using TensorFlow Parallelism on GPU</div><div class="authors">Rocha, G. G.; Lobato, F. M. F.; Carmona Cortes, O. A.</div></div>
+        <div class="pub"><div class="venue">XII COMPUTER ON THE BEACH · 2021</div><div class="title">Busca Cuco para Resolução de Problemas de Otimização sem Restrições</div><div class="authors">Rocha, G. G.; Soares, L. M.; Cortes, O. A. C.</div></div>
+        <div class="pub"><div class="venue">LINHAS DE PESQUISA</div><div class="title">Computação paralela e GPU aplicadas à otimização de algoritmos · metaheurísticas · machine learning · arquitetura de sistemas.</div></div>
       </div>
     </div>
   </div>
@@ -317,24 +292,24 @@
 
 <section id="competencias" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-tag">04 · STACK</div>
+    <div class="sec-head reveal">
+      <div class="sec-tag">05 · STACK</div>
       <h2>Competências técnicas</h2>
     </div>
     <div class="skills">
-      <div class="skill"><h4>Bancos de dados</h4><p>Oracle (19c/11g), PostgreSQL (RLS, particionamento, asyncpg), SQL Server. Administração, tuning e migração de dados.</p></div>
-      <div class="skill"><h4>Linguagens</h4><p>Python, Java, JavaScript/TypeScript, SQL/PL-SQL, PHP.</p></div>
-      <div class="skill"><h4>Back-end & APIs</h4><p>FastAPI, REST, SOAP, integração de LLMs, arquitetura multi-tenant.</p></div>
-      <div class="skill"><h4>Front-end</h4><p>React, TypeScript, Tailwind, Vite, Next.js.</p></div>
-      <div class="skill"><h4>IA & dados</h4><p>Engenharia de prompt, agentes autônomos, MCP, RAG e vetorização, TensorFlow, PyTorch, APIs Gemini.</p></div>
-      <div class="skill"><h4>Infra & DevOps</h4><p>Docker, Git, Linux (AIX/RHEL/CentOS), OCI, GCP, Zabbix, ETL.</p></div>
+      <div class="skill reveal d1"><h4>Bancos de dados</h4><p>Oracle (objetos, tablespaces, tuning AWR/ASH/tkprof, planos de execução, RMAN pontual), PostgreSQL (RLS, particionamento, asyncpg), SQL Server.</p></div>
+      <div class="skill reveal d2"><h4>Linguagens</h4><p>Python, Java, JavaScript/TypeScript, SQL/PL-SQL, PHP.</p></div>
+      <div class="skill reveal d3"><h4>Back-end & APIs</h4><p>FastAPI, REST, SOAP, integração de LLMs, arquitetura multi-tenant.</p></div>
+      <div class="skill reveal d1"><h4>Front-end</h4><p>React, TypeScript, Tailwind, Vite, Next.js.</p></div>
+      <div class="skill reveal d2"><h4>IA & dados</h4><p>Engenharia de prompt, agentes autônomos, MCP, RAG e vetorização, TensorFlow, PyTorch, APIs Gemini.</p></div>
+      <div class="skill reveal d3"><h4>Infra & DevOps</h4><p>Docker, Git, Linux (RHEL, Ubuntu), UNIX/AIX (Power10), shell scripting, Zabbix 7.0, Tomcat/WebLogic, AWS, OCI, GCP, ETL.</p></div>
     </div>
   </div>
 </section>
 
 <section id="contato" style="padding-top:0">
   <div class="wrap">
-    <div class="contact">
+    <div class="contact reveal">
       <h2>Vamos conversar</h2>
       <p>Aberto a oportunidades em arquitetura de sistemas, dados e desenvolvimento com IA.</p>
       <div class="contact-links">
@@ -347,10 +322,31 @@
 </section>
 
 <footer>
-  <div class="wrap">
-    <span class="mono">Algorhythm</span> — algoritmos + ritmo · Gustavo Gusmão Rocha · São Luís/MA
-  </div>
+  <div class="wrap"><span class="mono">Algorhythm</span> <span class="eq-inline">◢◣◤</span> algoritmos + ritmo · Gustavo Gusmão Rocha · São Luís/MA</div>
 </footer>
+
+<script>
+  (function(){
+    var svg=document.getElementById('wave'); if(!svg)return;
+    var heights=[40,120,200,80,160,240,60,140,190,100,220,70,150,110,180,50,130,90,170,120,60,200];
+    var html='',x=0;
+    for(var i=0;i<22;i++){var h=heights[i%heights.length],y=(320-h)/2,d=(i*0.09).toFixed(2);
+      html+='<rect x="'+x+'" y="'+y+'" width="7" height="'+h+'" rx="3.5" style="animation:bar 1.9s ease-in-out infinite;animation-delay:'+d+'s"/>';x+=16;}
+    svg.innerHTML=html;
+  })();
+  var st=document.createElement('style');
+  st.textContent='@keyframes bar{0%,100%{transform:scaleY(.65)}50%{transform:scaleY(1)}}';
+  document.head.appendChild(st);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>20);},{passive:true});
+  function countUp(el){var target=parseInt(el.dataset.count,10),suffix=el.dataset.suffix||'',dur=1200,t0=null;
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1);el.textContent=Math.floor(p*target)+suffix;if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);co.unobserve(e.target);}});},{threshold:0.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el);});
+  document.querySelectorAll('[data-tilt]').forEach(function(card){card.addEventListener('mousemove',function(ev){var r=card.getBoundingClientRect();card.style.setProperty('--mx',((ev.clientX-r.left)/r.width*100)+'%');card.style.setProperty('--my',((ev.clientY-r.top)/r.height*100)+'%');});});
+</script>
 
 </body>
 </html>
